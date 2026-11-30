@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Katalog Buku - MAMPU Perpustakaan</title>
+
+  <!-- Bootstrap 5 CSS (Local & CDN fallback) -->
+  <link rel="stylesheet" href="assets/css/bootstrap.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+  <!-- Bootstrap Icons -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+
+<body>
+
+  <!-- Top Navbar -->
+  <nav class="navbar navbar-expand-md navbar-custom">
+    <div class="container d-flex align-items-center justify-content-between">
+
+      <!-- Brand & Left Nav Links -->
+      <div class="d-flex align-items-center gap-4">
+        <a class="navbar-brand p-0 m-0 d-flex align-items-center" href="index.html">
+          <img src="assets/img/logo.png" alt="MAMPU Perpustakaan" height="34">
+        </a>
+        <div class="d-none d-sm-flex align-items-center gap-1">
+          <a class="nav-link nav-link-custom" href="index.html">Beranda</a>
+          <a class="nav-link nav-link-custom active" href="katalog.html">Katalog Buku</a>
+        </div>
+      </div>
+
+      <!-- Right Action Button -->
+      <div>
+        <a href="login.html" class="btn btn-masuk d-inline-flex align-items-center gap-2 text-decoration-none">
+          <i class="bi bi-box-arrow-in-right"></i> Masuk
+        </a>
+      </div>
+
+    </div>
+  </nav>
+
+  <!-- Main Container -->
+  <main class="container py-4 py-md-5">
+
+    <!-- Page Header Title -->
+    <div class="d-flex flex-column flex-sm-row justify-content-between align-items-sm-end mb-4 gap-2">
+      <div>
+        <h1 class="hero-title mb-1" style="font-size: 2.25rem;">Katalog Buku</h1>
+        <p class="section-desc mb-0">Temukan bacaan berikutnya dari koleksi perpustakaan kami.</p>
+      </div>
+      <div class="text-muted small">
+        7 judul dalam koleksi
+      </div>
+    </div>
+
+    <!-- Main Content Layout (Sidebar Filter & Books Grid) -->
+    <div class="row g-4 align-items-start">
+
+      <!-- Left Column: Filter Sidebar -->
+      <div class="col-lg-3 col-md-4">
+        <div class="filter-card">
+
+          <!-- Filter Header -->
+          <div class="d-flex justify-content-between align-items-center mb-3">
+            <span class="fw-bold" style="font-size: 0.95rem; color: #122421;">Filter</span>
+            <i class="bi bi-sliders2 text-muted"></i>
+          </div>
+
+          <!-- Section: Kategori -->
+          <div class="mb-4">
+            <div class="filter-section-title">KATEGORI</div>
+            <div class="d-flex flex-column">
+              <a href="#" class="filter-item filter-category active" data-category="all">
+                <span>Semua kategori</span>
+                <span class="filter-count">7</span>
+              </a>
+              <a href="#" class="filter-item filter-category" data-category="fiksi">
+                <span>Fiksi</span>
+                <span class="filter-count">4</span>
+              </a>
+              <a href="#" class="filter-item filter-category" data-category="pengembangan-diri">
+                <span>Pengembangan Diri</span>
+                <span class="filter-count">2</span>
+              </a>
+              <a href="#" class="filter-item filter-category" data-category="sejarah">
+                <span>Sejarah</span>
+                <span class="filter-count">1</span>
+              </a>
+              <a href="#" class="filter-item filter-category" data-category="sains">
+                <span>Sains</span>
+                <span class="filter-count">0</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Section: Ketersediaan -->
+          <div class="mb-3">
+            <div class="filter-section-title">KETERSEDIAAN</div>
+            <div class="d-flex flex-column gap-1">
+              <label class="filter-radio-label">
+                <span class="d-flex align-items-center gap-2">
+                  <input type="radio" name="availabilityFilter" value="all" checked> Semua buku
+                </span>
+                <span class="filter-count">7</span>
+              </label>
+              <label class="filter-radio-label">
+                <span class="d-flex align-items-center gap-2">
+                  <input type="radio" name="availabilityFilter" value="tersedia"> Tersedia
+                </span>
+                <span class="filter-count">5</span>
+              </label>
+              <label class="filter-radio-label">
+                <span class="d-flex align-items-center gap-2">
+                  <input type="radio" name="availabilityFilter" value="dipinjam"> Dipinjam
+                </span>
+                <span class="filter-count">2</span>
+              </label>
+            </div>
+          </div>
+
+          <!-- Section: Info Note -->
+          <div class="filter-info-box">
+            <div class="d-flex align-items-center gap-2 mb-1" style="color: #122421;">
+              <i class="bi bi-book"></i>
+              <span class="fw-bold" style="font-size: 0.8rem;">Temukan, lalu kunjungi.</span>
+            </div>
+            <p class="mb-0 text-muted" style="font-size: 0.75rem; line-height: 1.45;">
+              Pilih bacaan Anda di sini. Peminjaman dilayani langsung di perpustakaan.
+            </p>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Right Column: Search, Books Grid & Empty State -->
+      <div class="col-lg-9 col-md-8">
+
+        <!-- Search & Sort Bar -->
+        <div class="row g-2 align-items-center mb-3">
+
+          <!-- Search Input -->
+          <div class="col">
+            <div class="search-input-wrapper d-flex align-items-center">
+              <i class="bi bi-search text-muted me-2"></i>
+              <input type="text" id="catalogSearch" class="search-input w-100"
+                placeholder="Cari judul buku atau nama penulis...">
+              <button type="button" id="clearSearchBtn" class="btn btn-link text-muted p-0 border-0 ms-2"
+                style="display: none;">
+                <i class="bi bi-x-lg" style="font-size: 0.8rem;"></i>
+              </button>
+            </div>
+          </div>
+
+          <!-- Sort Select -->
+          <div class="col-auto">
+            <div class="sort-select-wrapper d-flex align-items-center gap-2">
+              <span class="text-muted small">Urutkan:</span>
+              <select class="sort-select">
+                <option value="rekomendasi" selected>Rekomendasi</option>
+                <option value="terbaru">Terbaru</option>
+                <option value="judul">Judul (A-Z)</option>
+              </select>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Result Status Subtitle -->
+        <div class="d-flex justify-content-between align-items-center mb-3 text-muted small">
+          <span id="catalogStatusTitle" class="fw-bold" style="color: #122421;">Semua buku</span>
+          <span id="catalogStatusCount">Menampilkan 1-6 dari 7 buku</span>
+        </div>
+
+        <!-- Books Grid Row -->
+        <div id="bookGridRow" class="row g-3 g-md-4 mb-4">
+
+          <!-- Book 1: Laskar Pelangi -->
+          <div class="col-12 col-sm-6 col-lg-4 book-item-col" data-category="fiksi">
+            <div class="card h-100 book-card" data-id="laskar-pelangi">
+              <div class="book-cover-area">
+                <img src="assets/img/book-laskar-pelangi-large.png" alt="Laskar Pelangi" class="book-cover-img">
+              </div>
+              <div class="card-body p-3 d-flex flex-column">
+                <div class="book-title">Laskar Pelangi</div>
+                <div class="book-author">Andrea Hirata</div>
+                <div class="d-flex justify-content-between align-items-center mt-auto">
+                  <span class="badge rounded-pill badge-available fw-normal d-inline-flex align-items-center gap-1">
+                    <i class="bi bi-record-circle-fill" style="font-size: 0.5rem;"></i> Tersedia
+                  </span>
+                  <i class="bi bi-arrow-up-right btn-card-arrow"></i>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Book 2: Filosofi Teras -->
+          <div class="col-12 col-sm-6 col-lg-4 book-item-col" data-category="pengembangan-diri">
+            <div class="card h-100 book-card" data-id="filosofi-teras">
+              <div class="book-cover-area">
+                <img src="assets/img/book-filosofi-teras.png" alt="Filosofi Teras" class="book-cover-img">
+              </div>
+              <div class="card-body p-3 d-flex flex-column">
+                <div class="book-title">Filosofi Teras</div>
+                <div class="book-author">Henry Manampiring</div>
+                <div class="d-flex justify-content-between align-items-center mt-auto">
+                  <span class="badge rounded-pill badge-available fw-normal d-inline-flex align-items-center gap-1">
+                    <i class="bi bi-record-circle-fill" style="font-size: 0.5rem;"></i> Tersedia
+                  </span>
+                  <i class="bi bi-arrow-up-right btn-card-arrow"></i>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Book 3: Bumi Manusia -->
+          <div class="col-12 col-sm-6 col-lg-4 book-item-col" data-category="fiksi">
+            <div class="card h-100 book-card" data-id="bumi-manusia">
+              <div class="book-cover-area">
+                <img src="assets/img/book-bumi-manusia.png" alt="Bumi Manusia" class="book-cover-img">
+              </div>
+              <div class="card-body p-3 d-flex flex-column">
+                <div class="book-title">Bumi Manusia</div>
+                <div class="book-author">Pramoedya Ananta Toer</div>
+                <div class="d-flex justify-content-between align-items-center mt-auto">
+                  <span class="badge rounded-pill badge-borrowed fw-normal d-inline-flex align-items-center gap-1">
+                    <i class="bi bi-journal-bookmark" style="font-size: 0.65rem;"></i> Dipinjam
+                  </span>
+                  <i class="bi bi-arrow-up-right btn-card-arrow"></i>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Book 4: Laut Bercerita -->
+          <div class="col-12 col-sm-6 col-lg-4 book-item-col" data-category="fiksi">
+            <div class="card h-100 book-card" data-id="laut-bercerita">
+              <div class="book-cover-area">
+                <img src="assets/img/book-laut-bercerita.png" alt="Laut Bercerita" class="book-cover-img">
+              </div>
+              <div class="card-body p-3 d-flex flex-column">
+                <div class="book-title">Laut Bercerita</div>
+                <div class="book-author">Leila S. Chudori</div>
+                <div class="d-flex justify-content-between align-items-center mt-auto">
+                  <span class="badge rounded-pill badge-borrowed fw-normal d-inline-flex align-items-center gap-1">
+                    <i class="bi bi-journal-bookmark" style="font-size: 0.65rem;"></i> Dipinjam
+                  </span>
+                  <i class="bi bi-arrow-up-right btn-card-arrow"></i>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Book 5: Sapiens -->
+          <div class="col-12 col-sm-6 col-lg-4 book-item-col" data-category="sejarah">
+            <div class="card h-100 book-card" data-id="sapiens">
+              <div class="book-cover-area">
+                <img src="assets/img/book-sapiens.png" alt="Sapiens" class="book-cover-img">
+              </div>
+              <div class="card-body p-3 d-flex flex-column">
+                <div class="book-title">Sapiens</div>
+                <div class="book-author">Yuval Noah Harari</div>
+                <div class="d-flex justify-content-between align-items-center mt-auto">
+                  <span class="badge rounded-pill badge-available fw-normal d-inline-flex align-items-center gap-1">
+                    <i class="bi bi-record-circle-fill" style="font-size: 0.5rem;"></i> Tersedia
+                  </span>
+                  <i class="bi bi-arrow-up-right btn-card-arrow"></i>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Book 6: Atomic Habits -->
+          <div class="col-12 col-sm-6 col-lg-4 book-item-col" data-category="pengembangan-diri">
+            <div class="card h-100 book-card" data-id="atomic-habits">
+              <div class="book-cover-area">
+                <img src="assets/img/book-atomic-habits.png" alt="Atomic Habits" class="book-cover-img">
+              </div>
+              <div class="card-body p-3 d-flex flex-column">
+                <div class="book-title">Atomic Habits</div>
+                <div class="book-author">James Clear</div>
+                <div class="d-flex justify-content-between align-items-center mt-auto">
+                  <span class="badge rounded-pill badge-available fw-normal d-inline-flex align-items-center gap-1">
+                    <i class="bi bi-record-circle-fill" style="font-size: 0.5rem;"></i> Tersedia
+                  </span>
+                  <i class="bi bi-arrow-up-right btn-card-arrow"></i>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Empty State Box (Tampilan Kosong) -->
+        <div id="emptyStateBox" class="empty-state-card text-center mb-4" style="display: none;">
+          <div class="empty-icon-circle">
+            <i class="bi bi-search"></i>
+          </div>
+          <h3 class="fw-bold mb-2" style="font-size: 1.4rem; color: #122421;">Buku tidak ditemukan</h3>
+          <p class="text-muted small mx-auto mb-4" style="max-width: 440px; line-height: 1.55;">
+            Belum ada buku yang cocok dengan <span id="emptySearchKeyword"></span>. Coba kata kunci lain atau gunakan
+            kategori yang berbeda.
+          </p>
+          <button type="button" id="resetSearchBtn" class="btn btn-dark rounded-pill px-4 py-2"
+            style="background-color: var(--nav-bg);">
+            Hapus pencarian <i class="bi bi-arrow-right"></i>
+          </button>
+        </div>
+
+        <!-- Pagination Row -->
+        <div id="paginationRow" class="d-flex justify-content-between align-items-center text-muted small pt-2">
+          <span>Halaman 1 dari 2</span>
+          <nav aria-label="Navigasi halaman buku">
+            <ul class="pagination pagination-custom mb-0">
+              <li class="page-item disabled"><a class="page-link" href="#"><i class="bi bi-chevron-left"></i></a></li>
+              <li class="page-item active"><a class="page-link" href="#">1</a></li>
+              <li class="page-item"><a class="page-link" href="#">2</a></li>
+              <li class="page-item"><a class="page-link" href="#"><i class="bi bi-chevron-right"></i></a></li>
+            </ul>
+          </nav>
+        </div>
+
+      </div>
+
+    </div>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="container pb-4 pt-4 mt-5">
+    <div class="d-flex flex-column flex-md-row justify-content-between align-items-center gap-3 footer-text">
+
+      <!-- Footer Left Logo & Tagline -->
+      <div class="d-flex align-items-center gap-2">
+        <img src="assets/img/logo.png" alt="LM" class="footer-logo">
+        <span>Ruang baca, ruang bertumbuh.</span>
+      </div>
+
+      <!-- Footer Center Operating Hours -->
+      <div class="d-flex align-items-center gap-2">
+        <i class="bi bi-clock"></i>
+        <span>Senin–Jumat, 08.00–16.00</span>
+      </div>
+
+      <!-- Footer Right Copyright -->
+      <div>
+        <span>© 2026 MAMPU. Portal anggota perpustakaan.</span>
+      </div>
+
+    </div>
+  </footer>
+
+  <!-- Login Modal -->
+  <div class="modal fade" id="loginModal" tabindex="-1" aria-labelledby="loginModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content border-0 rounded-4 shadow p-3">
+        <div class="modal-header border-0">
+          <div>
+            <h5 class="modal-title fw-bold" id="loginModalLabel">Masuk ke MAMPU</h5>
+            <p class="small text-muted mb-0">Gunakan akun perpustakaan atau institusi Anda</p>
+          </div>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <form id="loginForm" action="admin/index.html">
+            <div class="mb-3">
+              <label for="usernameInput" class="form-label small text-muted">Nomor Induk Mahasiswa / Anggota</label>
+              <input type="text" class="form-control rounded-3" id="usernameInput" placeholder="Contoh: 3123500001"
+                required>
+            </div>
+            <div class="mb-4">
+              <label for="passwordInput" class="form-label small text-muted">Kata Sandi</label>
+              <input type="password" class="form-control rounded-3" id="passwordInput" placeholder="••••••••" required>
+            </div>
+            <button type="submit" class="btn btn-dark w-100 rounded-pill py-2" style="background-color: var(--nav-bg);">
+              Masuk Sekarang
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- jQuery (Local file in assets/js) -->
+  <script src="assets/js/jquery.min.js"></script>
+  <!-- Bootstrap 5 JS Bundle (Local) -->
+  <script src="assets/js/bootstrap.bundle.min.js"></script>
+  <!-- Custom Page JS (Katalog) -->
+  <script src="assets/js/katalog.js"></script>
+</body>
+
+</html>

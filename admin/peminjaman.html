@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Catat Peminjaman Baru - MAMPU Admin</title>
+
+  <!-- Bootstrap 5 CSS (Local & CDN fallback) -->
+  <link rel="stylesheet" href="../assets/css/bootstrap.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+  <!-- Bootstrap Icons -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+
+<body>
+
+  <div class="admin-wrapper">
+
+    <!-- Left Sidebar -->
+    <aside class="admin-sidebar">
+
+      <!-- Brand Logo & Mobile Close -->
+      <div class="admin-sidebar-brand d-flex align-items-center justify-content-between">
+        <a href="../index.html" class="text-decoration-none">
+          <img src="../assets/img/logo.png" alt="MAMPU" height="34">
+        </a>
+        <button type="button" id="btnCloseSidebar" class="btn btn-sm btn-link text-white d-lg-none p-0">
+          <i class="bi bi-x-lg fs-5"></i>
+        </button>
+      </div>
+
+      <!-- Navigation Menu -->
+      <nav class="d-flex flex-column flex-grow-1">
+        <a href="index.html" class="admin-nav-link">
+          <i class="bi bi-grid"></i> Dashboard
+        </a>
+        <a href="buku.html" class="admin-nav-link">
+          <i class="bi bi-book"></i> Buku
+        </a>
+        <a href="anggota.html" class="admin-nav-link">
+          <i class="bi bi-people"></i> Anggota
+        </a>
+        <a href="peminjaman.html" class="admin-nav-link active">
+          <i class="bi bi-arrow-up-right"></i> Peminjaman
+        </a>
+        <a href="pengembalian.html" class="admin-nav-link">
+          <i class="bi bi-arrow-down-left"></i> Pengembalian
+        </a>
+        <a href="denda.html" class="admin-nav-link">
+          <i class="bi bi-wallet2"></i> Denda
+        </a>
+        <a href="laporan.html" class="admin-nav-link">
+          <i class="bi bi-bar-chart-line"></i> Laporan
+        </a>
+
+        <!-- Logout at bottom -->
+        <a href="../login.html" class="admin-nav-link logout-link">
+          <i class="bi bi-box-arrow-left"></i> Logout
+        </a>
+      </nav>
+
+    </aside>
+
+    <!-- Sidebar Backdrop for Mobile -->
+    <div class="sidebar-backdrop"></div>
+
+    <!-- Main Content Area -->
+    <main class="admin-content">
+
+      <!-- Topbar: Breadcrumb & User Profile -->
+      <div class="admin-topbar">
+        <div class="d-flex align-items-center gap-2">
+          <!-- Mobile Menu Toggle Button -->
+          <button type="button" id="btnToggleSidebar" class="btn btn-sm btn-outline-dark d-md-none me-2">
+            <i class="bi bi-list"></i>
+          </button>
+          <span>Administrasi</span>
+          <i class="bi bi-chevron-right" style="font-size: 0.7rem;"></i>
+          <span class="text-dark fw-semibold">Peminjaman</span>
+        </div>
+
+        <div class="d-flex align-items-center gap-4">
+          <span class="d-none d-sm-inline">Kamis, 15 Oktober 2026</span>
+
+          <div class="admin-profile-pill">
+            <div class="admin-avatar">AD</div>
+            <div class="d-none d-md-block text-start" style="line-height: 1.2;">
+              <div class="fw-bold" style="color: #122421; font-size: 0.825rem;">Admin</div>
+              <div style="font-size: 0.725rem; color: #7a8883;">Pustakawan</div>
+            </div>
+            <i class="bi bi-chevron-down ms-1" style="font-size: 0.7rem;"></i>
+          </div>
+        </div>
+      </div>
+
+      <!-- Page Header Title -->
+      <div class="mb-4">
+        <h1 class="hero-title mb-1" style="font-size: 1.85rem;">Catat Peminjaman Baru</h1>
+        <p class="section-desc mb-0">Cari anggota, pilih buku, lalu simpan transaksi dalam satu alur.</p>
+      </div>
+
+      <!-- Step 1: Data Anggota Card -->
+      <div class="card p-4 mb-4">
+
+        <!-- Step Header -->
+        <div class="d-flex justify-content-between align-items-center mb-3">
+          <div class="d-flex align-items-center gap-2">
+            <span class="step-number-badge">1</span>
+            <h2 class="fw-bold mb-0" style="font-size: 1.1rem; color: #122421;">Data Anggota</h2>
+          </div>
+          <span class="text-muted small">Gunakan ID pada kartu anggota</span>
+        </div>
+
+        <!-- Step Content Row -->
+        <div class="row g-4 align-items-center">
+
+          <!-- Input Form Col -->
+          <div class="col-lg-5">
+            <label for="inputIdAnggota" class="form-label small fw-semibold text-dark mb-2">Masukkan ID Anggota</label>
+            <div class="input-group mb-2">
+              <span class="input-group-text bg-white border-end-0 rounded-start-3 text-muted">
+                <i class="bi bi-upc-scan"></i>
+              </span>
+              <input type="text" id="inputIdAnggota" class="form-control border-start-0 border-end-0" value="3126600009"
+                placeholder="Masukkan ID atau scan kartu">
+              <button id="btnCariAnggota" class="btn btn-dark rounded-end-3 px-3 d-inline-flex align-items-center gap-2"
+                type="button" style="background-color: var(--nav-bg);">
+                <i class="bi bi-search"></i> Cari
+              </button>
+            </div>
+            <div id="feedbackAnggota" class="small fw-medium" style="color: #487b37; font-size: 0.8rem;">
+              Anggota ditemukan dan dapat meminjam.
+            </div>
+          </div>
+
+          <!-- Preview Result Col -->
+          <div class="col-lg-7">
+            <div id="previewAnggotaBox"
+              class="peminjaman-preview-box d-flex flex-column flex-sm-row justify-content-between align-items-sm-center gap-3">
+
+              <!-- User Info -->
+              <div class="d-flex align-items-center gap-3">
+                <div id="previewMemberAvatar" class="admin-avatar"
+                  style="width: 48px; height: 48px; font-size: 1rem; background-color: #e6e2da;">
+                  NP
+                </div>
+                <div>
+                  <div id="previewMemberName" class="fw-bold mb-0" style="font-size: 1.05rem; color: #122421;">Nadia
+                    Putri</div>
+                  <div id="previewMemberCode" class="text-muted small mb-1">ANG-0328 • Mahasiswa</div>
+                  <div>
+                    <span id="previewMemberStatus"
+                      class="badge rounded-pill badge-available fw-normal d-inline-flex align-items-center gap-1">
+                      <i class="bi bi-circle-fill" style="font-size: 0.4rem; color: #487b37;"></i> Aktif
+                    </span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Quota Info -->
+              <div class="text-sm-end pt-2 pt-sm-0 border-top border-sm-0">
+                <div class="text-muted" style="font-size: 0.775rem;">Limit Peminjaman</div>
+                <div id="previewMemberLimit" class="fw-bold" style="font-size: 1.35rem; color: #122421;">1 / 3 buku
+                </div>
+                <div id="previewMemberQuota" class="text-muted" style="font-size: 0.75rem;">Sisa kuota: 2 buku</div>
+              </div>
+
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+
+      <!-- Step 2: Data Buku Card -->
+      <div class="card p-4 mb-4">
+
+        <!-- Step Header -->
+        <div class="d-flex justify-content-between align-items-center mb-3">
+          <div class="d-flex align-items-center gap-2">
+            <span class="step-number-badge">2</span>
+            <h2 class="fw-bold mb-0" style="font-size: 1.1rem; color: #122421;">Data Buku</h2>
+          </div>
+          <span class="text-muted small">Pindai kode atau ketik ID buku</span>
+        </div>
+
+        <!-- Step Content Row -->
+        <div class="row g-4 align-items-center">
+
+          <!-- Input Form Col -->
+          <div class="col-lg-5">
+            <label for="inputIdBuku" class="form-label small fw-semibold text-dark mb-2">Masukkan ID Buku</label>
+            <div class="input-group mb-2">
+              <span class="input-group-text bg-white border-end-0 rounded-start-3 text-muted">
+                <i class="bi bi-upc-scan"></i>
+              </span>
+              <input type="text" id="inputIdBuku" class="form-control border-start-0 border-end-0" value="BK-0001"
+                placeholder="Masukkan ID atau scan barcode">
+              <button id="btnCariBuku" class="btn btn-dark rounded-end-3 px-3 d-inline-flex align-items-center gap-2"
+                type="button" style="background-color: var(--nav-bg);">
+                <i class="bi bi-search"></i> Cari
+              </button>
+            </div>
+            <div id="feedbackBuku" class="small fw-medium" style="color: #487b37; font-size: 0.8rem;">
+              Satu buku untuk transaksi ini.
+            </div>
+          </div>
+
+          <!-- Preview Result Col -->
+          <div class="col-lg-7">
+            <div id="previewBookBox" class="peminjaman-preview-box d-flex align-items-center gap-3">
+
+              <img id="previewBookCover" src="../assets/img/book-laskar-pelangi-large.png" alt="Laskar Pelangi"
+                class="rounded shadow-sm" style="width: 50px; height: 68px; object-fit: cover;">
+
+              <div class="flex-grow-1">
+                <div id="previewBookTitle" class="fw-bold mb-0" style="font-size: 1.05rem; color: #122421;">Laskar
+                  Pelangi</div>
+                <div id="previewBookAuthor" class="text-muted small mb-1">Andrea Hirata</div>
+                <div id="previewBookMeta" class="text-muted small mb-1">BK-0001 • Fiksi • Rak A-01</div>
+                <div>
+                  <span id="previewBookStock"
+                    class="badge rounded-pill badge-available fw-normal d-inline-flex align-items-center gap-1">
+                    <i class="bi bi-circle-fill" style="font-size: 0.4rem; color: #487b37;"></i> 4 eksemplar tersedia
+                  </span>
+                </div>
+              </div>
+
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+
+      <!-- Step 3: Ringkasan & Konfirmasi Card -->
+      <div class="card p-4 mb-4">
+
+        <!-- Step Header -->
+        <div class="d-flex justify-content-between align-items-center mb-3">
+          <div class="d-flex align-items-center gap-2">
+            <span class="step-number-badge">3</span>
+            <h2 class="fw-bold mb-0" style="font-size: 1.1rem; color: #122421;">Ringkasan & Konfirmasi</h2>
+          </div>
+          <span class="text-muted small">Durasi peminjaman: 7 hari</span>
+        </div>
+
+        <!-- Summary Details Row -->
+        <div class="row g-3 py-2 mb-3">
+
+          <div class="col-md-4">
+            <div class="text-muted small mb-1">Tanggal Peminjaman</div>
+            <div id="summaryTglPinjam" class="fw-bold" style="font-size: 1.05rem; color: #122421;">15 Oktober 2026</div>
+          </div>
+
+          <div class="col-md-4">
+            <div class="text-muted small mb-1">Tanggal batas pengembalian</div>
+            <div id="summaryTglKembali" class="fw-bold" style="font-size: 1.05rem; color: #122421;">22 Oktober 2026
+            </div>
+          </div>
+
+          <div class="col-md-4">
+            <div class="text-muted small mb-1">Jumlah Buku</div>
+            <div id="summaryJmlBuku" class="fw-bold" style="font-size: 1.05rem; color: #122421;">1</div>
+          </div>
+
+        </div>
+
+        <!-- Bottom Action Row -->
+        <div class="d-flex flex-column flex-sm-row justify-content-between align-items-sm-center pt-3 border-top gap-3">
+          <div class="d-flex align-items-center gap-2 text-muted small">
+            <i class="bi bi-calendar-check fs-6"></i>
+            <span>Tanggal dan jatuh tempo dihitung otomatis.</span>
+          </div>
+
+          <button type="button" id="btnSimpanTransaksi"
+            class="btn btn-dark rounded-pill px-4 py-2 d-inline-flex align-items-center gap-2"
+            style="background-color: var(--nav-bg); font-size: 0.9rem;">
+            <i class="bi bi-check-lg"></i> Simpan Transaksi Peminjaman
+          </button>
+        </div>
+
+      </div>
+
+    </main>
+
+  </div>
+
+  <!-- Modal Sukses Peminjaman (UI/UX Feedback) -->
+  <div class="modal fade" id="modalSuksesPeminjaman" tabindex="-1" aria-labelledby="modalSuksesPeminjamanLabel"
+    aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-sm" style="max-width: 420px;">
+      <div class="modal-content border-0 rounded-4 shadow p-4 text-center">
+        <div class="modal-body p-0">
+          <div class="delete-icon-circle mx-auto mb-3"
+            style="background-color: #eef7e9; color: #487b37; width: 56px; height: 56px; font-size: 1.5rem; display: flex; align-items: center; justify-content: center; border-radius: 50%;">
+            <i class="bi bi-check-circle-fill"></i>
+          </div>
+          <h5 class="modal-title fw-bold mb-2" id="modalSuksesPeminjamanLabel" style="color: #122421;">Transaksi
+            Berhasil</h5>
+          <p id="modalSuksesMsg" class="small text-muted mb-4">
+            Peminjaman buku <strong>Laskar Pelangi</strong> untuk anggota <strong>Nadia Putri</strong> berhasil dicatat.
+            Jatuh tempo: <strong>22 Oktober 2026</strong>.
+          </p>
+          <button type="button" class="btn btn-dark w-100 rounded-pill py-2" data-bs-dismiss="modal"
+            style="background-color: var(--nav-bg);">
+            Selesai
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- jQuery (Local file in assets/js) -->
+  <script src="../assets/js/jquery.min.js"></script>
+  <!-- Bootstrap 5 JS Bundle (Local) -->
+  <script src="../assets/js/bootstrap.bundle.min.js"></script>
+  <!-- Custom Page JS (Admin Peminjaman) -->
+  <script src="../assets/js/admin-peminjaman.js"></script>
+</body>
+
+</html>

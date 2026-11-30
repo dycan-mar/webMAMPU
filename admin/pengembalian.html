@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Proses Pengembalian Buku - MAMPU Admin</title>
+
+  <!-- Bootstrap 5 CSS (Local & CDN fallback) -->
+  <link rel="stylesheet" href="../assets/css/bootstrap.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+  <!-- Bootstrap Icons -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+
+<body>
+
+  <div class="admin-wrapper">
+
+    <!-- Left Sidebar -->
+    <aside class="admin-sidebar">
+
+      <!-- Brand Logo & Mobile Close -->
+      <div class="admin-sidebar-brand d-flex align-items-center justify-content-between">
+        <a href="../index.html" class="text-decoration-none">
+          <img src="../assets/img/logo.png" alt="MAMPU" height="34">
+        </a>
+        <button type="button" id="btnCloseSidebar" class="btn btn-sm btn-link text-white d-lg-none p-0">
+          <i class="bi bi-x-lg fs-5"></i>
+        </button>
+      </div>
+
+      <!-- Navigation Menu -->
+      <nav class="d-flex flex-column flex-grow-1">
+        <a href="index.html" class="admin-nav-link">
+          <i class="bi bi-grid"></i> Dashboard
+        </a>
+        <a href="buku.html" class="admin-nav-link">
+          <i class="bi bi-book"></i> Buku
+        </a>
+        <a href="anggota.html" class="admin-nav-link">
+          <i class="bi bi-people"></i> Anggota
+        </a>
+        <a href="peminjaman.html" class="admin-nav-link">
+          <i class="bi bi-arrow-up-right"></i> Peminjaman
+        </a>
+        <a href="pengembalian.html" class="admin-nav-link active">
+          <i class="bi bi-arrow-down-left"></i> Pengembalian
+        </a>
+        <a href="denda.html" class="admin-nav-link">
+          <i class="bi bi-wallet2"></i> Denda
+        </a>
+        <a href="laporan.html" class="admin-nav-link">
+          <i class="bi bi-bar-chart-line"></i> Laporan
+        </a>
+
+        <!-- Logout at bottom -->
+        <a href="../login.html" class="admin-nav-link logout-link">
+          <i class="bi bi-box-arrow-left"></i> Logout
+        </a>
+      </nav>
+
+    </aside>
+
+    <!-- Sidebar Backdrop for Mobile -->
+    <div class="sidebar-backdrop"></div>
+
+    <!-- Main Content Area -->
+    <main class="admin-content">
+
+      <!-- Topbar: Breadcrumb & User Profile -->
+      <div class="admin-topbar">
+        <div class="d-flex align-items-center gap-2">
+          <!-- Mobile Menu Toggle Button -->
+          <button type="button" id="btnToggleSidebar" class="btn btn-sm btn-outline-dark d-md-none me-2">
+            <i class="bi bi-list"></i>
+          </button>
+          <span>Administrasi</span>
+          <i class="bi bi-chevron-right" style="font-size: 0.7rem;"></i>
+          <span class="text-dark fw-semibold">Pengembalian</span>
+        </div>
+
+        <div class="d-flex align-items-center gap-4">
+          <span class="d-none d-sm-inline">Kamis, 15 Oktober 2026</span>
+
+          <div class="admin-profile-pill">
+            <div class="admin-avatar">AD</div>
+            <div class="d-none d-md-block text-start" style="line-height: 1.2;">
+              <div class="fw-bold" style="color: #122421; font-size: 0.825rem;">Admin</div>
+              <div style="font-size: 0.725rem; color: #7a8883;">Pustakawan</div>
+            </div>
+            <i class="bi bi-chevron-down ms-1" style="font-size: 0.7rem;"></i>
+          </div>
+        </div>
+      </div>
+
+      <!-- Page Header Title -->
+      <div class="mb-4">
+        <h1 class="hero-title mb-1" style="font-size: 1.85rem;">Proses Pengembalian Buku</h1>
+        <p class="section-desc mb-0">Temukan transaksi, periksa jatuh tempo, dan catat pengembalian.</p>
+      </div>
+
+      <!-- Card 1: Search Transaction / Member Card -->
+      <div class="card p-4 mb-4">
+        <label for="inputSearchTrx" class="form-label small fw-semibold text-dark mb-2">Cari ID Anggota atau ID
+          Transaksi...</label>
+        <div class="input-group">
+          <span class="input-group-text bg-white border-end-0 rounded-start-3 text-muted">
+            <i class="bi bi-search"></i>
+          </span>
+          <input type="text" id="inputSearchTrx" class="form-control border-start-0 border-end-0" value="TRX-0984"
+            placeholder="Ketik ID transaksi atau nomor anggota...">
+          <button id="btnCariTrx" class="btn btn-dark rounded-end-3 px-4 d-inline-flex align-items-center gap-2"
+            type="button" style="background-color: var(--nav-bg);">
+            Cari Transaksi
+          </button>
+        </div>
+      </div>
+
+      <!-- Card 2: Detail Transaksi Card -->
+      <div id="cardDetailTransaksi" class="card p-4 p-md-5 mb-4">
+
+        <!-- Detail Header -->
+        <div class="d-flex justify-content-between align-items-center mb-4">
+          <div class="d-flex align-items-center gap-2">
+            <h2 class="fw-bold mb-0" style="font-size: 1.25rem; color: #122421;">Detail Transaksi</h2>
+            <span id="trxHeaderId" class="text-muted small">TRX-0984</span>
+          </div>
+          <span id="trxStatusBadge"
+            class="badge rounded-pill badge-warning-custom fw-normal d-inline-flex align-items-center gap-1">
+            <i class="bi bi-circle-fill" style="font-size: 0.4rem; color: #d9532f;"></i> Terlambat
+          </span>
+        </div>
+
+        <!-- Row 1: Data Anggota & Buku -->
+        <div class="row g-4 mb-4">
+
+          <!-- Col 1: Data Anggota -->
+          <div class="col-lg-6">
+            <div class="filter-section-title mb-3">DATA ANGGOTA</div>
+            <div class="d-flex align-items-center gap-3 mb-3">
+              <div id="trxMemberAvatar" class="admin-avatar"
+                style="width: 48px; height: 48px; font-size: 1rem; background-color: #e6e2da;">
+                AS
+              </div>
+              <div>
+                <div id="trxMemberName" class="fw-bold mb-0" style="font-size: 1.1rem; color: #122421;">Aditya Saputra
+                </div>
+                <div id="trxMemberCode" class="text-muted small">ANG-0142 • Mahasiswa</div>
+              </div>
+            </div>
+
+            <div class="row g-3 small">
+              <div class="col-6">
+                <div class="text-muted mb-1">Nomor Telepon</div>
+                <div id="trxMemberPhone" class="fw-bold" style="color: #122421;">0812 3456 7810</div>
+              </div>
+              <div class="col-6">
+                <div class="text-muted mb-1">Status Keanggotaan</div>
+                <div id="trxMemberStatus" class="fw-bold" style="color: #122421;">Aktif</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Col 2: Buku Yang Dipinjam -->
+          <div class="col-lg-6 border-start-lg ps-lg-4">
+            <div class="filter-section-title mb-3">BUKU YANG DIPINJAM</div>
+            <div class="d-flex align-items-center gap-3">
+              <img id="trxBookCover" src="../assets/img/book-laskar-pelangi-large.png" alt="Laskar Pelangi"
+                class="rounded shadow-sm" style="width: 50px; height: 68px; object-fit: cover;">
+              <div>
+                <div id="trxBookTitle" class="fw-bold mb-0" style="font-size: 1.1rem; color: #122421;">Laskar Pelangi
+                </div>
+                <div id="trxBookAuthor" class="text-muted small mb-1">Andrea Hirata</div>
+                <div id="trxBookCopies" class="text-muted small mb-1">BK-0001 • 1 eksemplar</div>
+                <div id="trxBookShelf" class="text-muted small">Kategori Fiksi • Rak A-01</div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Row 2: Timeline Steps Box -->
+        <div class="timeline-step-box mb-4">
+          <div class="row g-3 align-items-center text-center text-md-start">
+
+            <!-- Step 1 -->
+            <div class="col-md">
+              <div class="d-flex align-items-center gap-2 mb-1 justify-content-center justify-content-md-start">
+                <i class="bi bi-calendar text-muted"></i>
+                <span class="text-muted small">Tanggal Pinjam</span>
+              </div>
+              <div id="trxTglPinjam" class="fw-bold" style="font-size: 1.05rem; color: #122421;">5 Oktober 2026</div>
+            </div>
+
+            <!-- Arrow 1 -->
+            <div class="col-md-auto d-none d-md-block text-muted">
+              <i class="bi bi-arrow-right fs-5"></i>
+            </div>
+
+            <!-- Step 2 -->
+            <div class="col-md">
+              <div class="d-flex align-items-center gap-2 mb-1 justify-content-center justify-content-md-start">
+                <i class="bi bi-calendar-event text-muted"></i>
+                <span class="text-muted small">Batas Pengembalian</span>
+              </div>
+              <div id="trxTglBatas" class="fw-bold" style="font-size: 1.05rem; color: #122421;">12 Oktober 2026</div>
+            </div>
+
+            <!-- Arrow 2 -->
+            <div class="col-md-auto d-none d-md-block text-muted">
+              <i class="bi bi-arrow-right fs-5"></i>
+            </div>
+
+            <!-- Step 3 -->
+            <div class="col-md">
+              <div class="d-flex align-items-center gap-2 mb-1 justify-content-center justify-content-md-start">
+                <i id="trxTglHariIniIcon" class="bi bi-calendar-check" style="color: #d9532f;"></i>
+                <span id="trxTglHariIniLabel" class="small" style="color: #d9532f;">Tanggal Hari Ini</span>
+              </div>
+              <div id="trxTglHariIni" class="fw-bold" style="font-size: 1.05rem; color: #d9532f;">15 Oktober 2026</div>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- Row 3: Fines Alert Box -->
+        <div id="trxFineBox"
+          class="fines-alert-box d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3 mb-4">
+          <div class="d-flex align-items-start gap-3">
+            <i id="trxFineIcon" class="bi bi-exclamation-triangle fs-4" style="color: #d9532f;"></i>
+            <div>
+              <div id="trxFineTitle" class="fw-bold" style="font-size: 1.15rem; color: #d9532f;">Terlambat 3 Hari</div>
+              <div id="trxFineDesc" class="small" style="color: #b5543c;">3 hari × Rp 1.000 / hari. Denda dicatat saat
+                pengembalian dikonfirmasi.</div>
+            </div>
+          </div>
+          <div id="trxFineAmount" class="fw-bold text-md-end" style="font-size: 1.6rem; color: #d9532f;">
+            Denda: Rp 3.000
+          </div>
+        </div>
+
+        <!-- Row 4: Action Buttons -->
+        <div class="d-flex justify-content-end align-items-center gap-2">
+          <button type="button" id="btnResetTrx" class="btn btn-white bg-white border rounded-pill px-4 py-2 small"
+            style="color: #122421;">
+            Batal
+          </button>
+          <button type="button" id="btnKonfirmasiPengembalian"
+            class="btn btn-dark rounded-pill px-4 py-2 small d-inline-flex align-items-center gap-2"
+            style="background-color: var(--nav-bg);">
+            <i class="bi bi-check-lg"></i> <span id="btnKonfirmasiText">Konfirmasi Pengembalian & Catat Denda</span>
+          </button>
+        </div>
+
+      </div>
+
+    </main>
+
+  </div>
+
+  <!-- Modal Sukses Pengembalian (UI/UX Feedback) -->
+  <div class="modal fade" id="modalSuksesPengembalian" tabindex="-1" aria-labelledby="modalSuksesPengembalianLabel"
+    aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-sm" style="max-width: 420px;">
+      <div class="modal-content border-0 rounded-4 shadow p-4 text-center">
+        <div class="modal-body p-0">
+          <div class="delete-icon-circle mx-auto mb-3"
+            style="background-color: #eef7e9; color: #487b37; width: 56px; height: 56px; font-size: 1.5rem; display: flex; align-items: center; justify-content: center; border-radius: 50%;">
+            <i class="bi bi-check-circle-fill"></i>
+          </div>
+          <h5 class="modal-title fw-bold mb-2" id="modalSuksesPengembalianLabel" style="color: #122421;">Pengembalian
+            Berhasil</h5>
+          <p id="modalSuksesPengembalianMsg" class="small text-muted mb-4">
+            Buku <strong>Laskar Pelangi</strong> telah berhasil dikembalikan oleh <strong>Aditya Saputra</strong>. Denda
+            sebesar <strong>Rp 3.000</strong> telah dicatat ke sistem.
+          </p>
+          <button type="button" class="btn btn-dark w-100 rounded-pill py-2" data-bs-dismiss="modal"
+            style="background-color: var(--nav-bg);">
+            Selesai
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- jQuery (Local file in assets/js) -->
+  <script src="../assets/js/jquery.min.js"></script>
+  <!-- Bootstrap 5 JS Bundle (Local) -->
+  <script src="../assets/js/bootstrap.bundle.min.js"></script>
+  <!-- Custom Page JS (Admin Pengembalian) -->
+  <script src="../assets/js/admin-pengembalian.js"></script>
+</body>
+
+</html>

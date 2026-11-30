@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Manajemen Denda - MAMPU Admin</title>
+
+  <!-- Bootstrap 5 CSS (Local & CDN fallback) -->
+  <link rel="stylesheet" href="../assets/css/bootstrap.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+  <!-- Bootstrap Icons -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+
+  <div class="admin-wrapper">
+    
+    <!-- Left Sidebar -->
+    <aside class="admin-sidebar">
+      
+      <!-- Brand Logo & Mobile Close -->
+      <div class="admin-sidebar-brand d-flex align-items-center justify-content-between">
+        <a href="../index.html" class="text-decoration-none">
+          <img src="../assets/img/logo.png" alt="MAMPU" height="34">
+        </a>
+        <button type="button" id="btnCloseSidebar" class="btn btn-sm btn-link text-white d-lg-none p-0">
+          <i class="bi bi-x-lg fs-5"></i>
+        </button>
+      </div>
+
+      <!-- Navigation Menu -->
+      <nav class="d-flex flex-column flex-grow-1">
+        <a href="index.html" class="admin-nav-link">
+          <i class="bi bi-grid"></i> Dashboard
+        </a>
+        <a href="buku.html" class="admin-nav-link">
+          <i class="bi bi-book"></i> Buku
+        </a>
+        <a href="anggota.html" class="admin-nav-link">
+          <i class="bi bi-people"></i> Anggota
+        </a>
+        <a href="peminjaman.html" class="admin-nav-link">
+          <i class="bi bi-arrow-up-right"></i> Peminjaman
+        </a>
+        <a href="pengembalian.html" class="admin-nav-link">
+          <i class="bi bi-arrow-down-left"></i> Pengembalian
+        </a>
+        <a href="denda.html" class="admin-nav-link active">
+          <i class="bi bi-wallet2"></i> Denda
+        </a>
+        <a href="laporan.html" class="admin-nav-link">
+          <i class="bi bi-bar-chart-line"></i> Laporan
+        </a>
+
+        <!-- Logout at bottom -->
+        <a href="../login.html" class="admin-nav-link logout-link">
+          <i class="bi bi-box-arrow-left"></i> Logout
+        </a>
+      </nav>
+
+    </aside>
+
+    <!-- Sidebar Backdrop for Mobile -->
+    <div class="sidebar-backdrop"></div>
+
+    <!-- Main Content Area -->
+    <main class="admin-content">
+      
+      <!-- Topbar: Breadcrumb & User Profile -->
+      <div class="admin-topbar">
+        <div class="d-flex align-items-center gap-2">
+          <!-- Mobile Menu Toggle Button -->
+          <button type="button" id="btnToggleSidebar" class="btn btn-sm btn-outline-dark d-md-none me-2">
+            <i class="bi bi-list"></i>
+          </button>
+          <span>Administrasi</span>
+          <i class="bi bi-chevron-right" style="font-size: 0.7rem;"></i>
+          <span class="text-dark fw-semibold">Denda</span>
+        </div>
+
+        <div class="d-flex align-items-center gap-4">
+          <span class="d-none d-sm-inline">Kamis, 15 Oktober 2026</span>
+          
+          <div class="admin-profile-pill">
+            <div class="admin-avatar">AD</div>
+            <div class="d-none d-md-block text-start" style="line-height: 1.2;">
+              <div class="fw-bold" style="color: #122421; font-size: 0.825rem;">Admin</div>
+              <div style="font-size: 0.725rem; color: #7a8883;">Pustakawan</div>
+            </div>
+            <i class="bi bi-chevron-down ms-1" style="font-size: 0.7rem;"></i>
+          </div>
+        </div>
+      </div>
+
+      <!-- Page Header Title -->
+      <div class="mb-4">
+        <h1 class="hero-title mb-1" style="font-size: 1.85rem;">Manajemen Denda</h1>
+        <p class="section-desc mb-0">Pantau tagihan keterlambatan dan catat pembayaran denda anggota.</p>
+      </div>
+
+      <!-- 4 Stat Cards Row -->
+      <div class="row g-3 g-xl-4 mb-4">
+        
+        <!-- Stat 1: Total Denda Belum Lunas -->
+        <div class="col-12 col-sm-6 col-xl-3">
+          <div class="admin-stat-card">
+            <div class="d-flex justify-content-between align-items-center text-muted small">
+              <span>Total Denda Belum Lunas</span>
+              <i class="bi bi-wallet2 fs-5" style="color: #d9532f;"></i>
+            </div>
+            <div class="admin-stat-number" style="color: #d9532f;">Rp 36.000</div>
+            <div class="text-muted" style="font-size: 0.75rem;">Tagihan aktif per 15 Oktober 2026</div>
+          </div>
+        </div>
+
+        <!-- Stat 2: Anggota Belum Melunasi -->
+        <div class="col-12 col-sm-6 col-xl-3">
+          <div class="admin-stat-card">
+            <div class="d-flex justify-content-between align-items-center text-muted small">
+              <span>Anggota Belum Melunasi</span>
+              <i class="bi bi-people fs-5" style="color: #d9532f;"></i>
+            </div>
+            <div class="admin-stat-number" style="color: #d9532f;">12</div>
+            <div class="text-muted" style="font-size: 0.75rem;">Anggota dengan tagihan aktif</div>
+          </div>
+        </div>
+
+        <!-- Stat 3: Denda Terbayar Bulan Ini -->
+        <div class="col-12 col-sm-6 col-xl-3">
+          <div class="admin-stat-card">
+            <div class="d-flex justify-content-between align-items-center text-muted small">
+              <span>Denda Terbayar Bulan Ini</span>
+              <i class="bi bi-clock fs-5"></i>
+            </div>
+            <div class="admin-stat-number" style="color: #122421;">Rp 84.000</div>
+            <div class="text-muted" style="font-size: 0.75rem;">1–15 Oktober 2026</div>
+          </div>
+        </div>
+
+        <!-- Stat 4: Pembayaran Bulan Ini -->
+        <div class="col-12 col-sm-6 col-xl-3">
+          <div class="admin-stat-card">
+            <div class="d-flex justify-content-between align-items-center text-muted small">
+              <span>Pembayaran Bulan Ini</span>
+              <i class="bi bi-file-earmark-text fs-5"></i>
+            </div>
+            <div class="admin-stat-number" style="color: #122421;">28</div>
+            <div class="text-muted" style="font-size: 0.75rem;">Transaksi pembayaran tercatat</div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Search & Filter Controls Row -->
+      <div class="row g-3 align-items-center mb-4">
+        
+        <!-- Search Input Col -->
+        <div class="col-12 col-md">
+          <div class="input-group">
+            <span class="input-group-text bg-white border-end-0 rounded-start-3 text-muted">
+              <i class="bi bi-search"></i>
+            </span>
+            <input type="text" id="searchDenda" class="form-control border-start-0" placeholder="Cari nama anggota, ID anggota, atau ID transaksi">
+          </div>
+        </div>
+
+        <!-- Filter Status Col -->
+        <div class="col-6 col-md-auto">
+          <select id="filterStatusDenda" class="form-select rounded-3">
+            <option value="semua">Status: Semua</option>
+            <option value="belum lunas">Belum lunas</option>
+            <option value="lunas">Lunas</option>
+          </select>
+        </div>
+
+        <!-- Sort Col -->
+        <div class="col-6 col-md-auto">
+          <select id="filterUrutanDenda" class="form-select rounded-3">
+            <option value="terbaru">Terbaru</option>
+            <option value="terlama">Terlama</option>
+          </select>
+        </div>
+
+      </div>
+
+      <!-- Table Card: Daftar Denda -->
+      <div class="admin-stat-card p-4 mb-4">
+        
+        <!-- Table Header Info -->
+        <div class="d-flex flex-column flex-sm-row justify-content-between align-items-sm-center gap-2 mb-3">
+          <h2 class="fw-bold mb-0" style="font-size: 1.1rem; color: #122421;">Daftar Denda</h2>
+          <span class="text-muted small">40 denda • 12 belum lunas • 28 lunas</span>
+        </div>
+
+        <!-- Table Responsive -->
+        <div class="table-responsive">
+          <table class="table table-admin mb-0 align-middle">
+            <thead>
+              <tr>
+                <th>Nama Anggota</th>
+                <th>Buku / Transaksi</th>
+                <th>Terlambat</th>
+                <th>Denda</th>
+                <th>Status</th>
+                <th>Aksi</th>
+              </tr>
+            </thead>
+            <tbody id="tableDendaBody">
+              
+              <!-- Row 1 -->
+              <tr>
+                <td>
+                  <div class="fw-semibold text-dark">Aditya Saputra</div>
+                  <div class="text-muted small">ANG-0142</div>
+                </td>
+                <td>
+                  <div class="fw-semibold text-dark">Laskar Pelangi</div>
+                  <div class="text-muted small">TRX-0984</div>
+                </td>
+                <td>3 hari</td>
+                <td class="fw-bold" style="color: #122421;">Rp 3.000</td>
+                <td>
+                  <span class="badge rounded-pill badge-warning-custom fw-normal d-inline-flex align-items-center gap-1">
+                    <i class="bi bi-circle-fill" style="font-size: 0.4rem; color: #d9532f;"></i> Belum lunas
+                  </span>
+                </td>
+                <td>
+                  <button type="button" class="btn btn-outline-dark btn-sm rounded-pill px-3 py-1 btn-catat-pembayaran" 
+                    data-anggota="Aditya Saputra" data-idanggota="ANG-0142" data-buku="Laskar Pelangi" data-trx="TRX-0984" data-terlambat="3 hari" data-tarif="Rp 1.000" data-total="Rp 3.000"
+                    data-bs-toggle="modal" data-bs-target="#modalCatatPembayaran">
+                    Catat Pembayaran
+                  </button>
+                </td>
+              </tr>
+
+              <!-- Row 2 -->
+              <tr>
+                <td>
+                  <div class="fw-semibold text-dark">Siti Aisyah</div>
+                  <div class="text-muted small">ANG-0086</div>
+                </td>
+                <td>
+                  <div class="fw-semibold text-dark">Negeri 5 Menara</div>
+                  <div class="text-muted small">TRX-0971</div>
+                </td>
+                <td>5 hari</td>
+                <td class="fw-bold" style="color: #122421;">Rp 5.000</td>
+                <td>
+                  <span class="badge rounded-pill badge-warning-custom fw-normal d-inline-flex align-items-center gap-1">
+                    <i class="bi bi-circle-fill" style="font-size: 0.4rem; color: #d9532f;"></i> Belum lunas
+                  </span>
+                </td>
+                <td>
+                  <button type="button" class="btn btn-outline-dark btn-sm rounded-pill px-3 py-1 btn-catat-pembayaran" 
+                    data-anggota="Siti Aisyah" data-idanggota="ANG-0086" data-buku="Negeri 5 Menara" data-trx="TRX-0971" data-terlambat="5 hari" data-tarif="Rp 1.000" data-total="Rp 5.000"
+                    data-bs-toggle="modal" data-bs-target="#modalCatatPembayaran">
+                    Catat Pembayaran
+                  </button>
+                </td>
+              </tr>
+
+              <!-- Row 3 -->
+              <tr>
+                <td>
+                  <div class="fw-semibold text-dark">Raka Prasetyo</div>
+                  <div class="text-muted small">ANG-0201</div>
+                </td>
+                <td>
+                  <div class="fw-semibold text-dark">Bumi Manusia</div>
+                  <div class="text-muted small">TRX-0992</div>
+                </td>
+                <td>2 hari</td>
+                <td class="fw-bold" style="color: #122421;">Rp 2.000</td>
+                <td>
+                  <span class="badge rounded-pill badge-warning-custom fw-normal d-inline-flex align-items-center gap-1">
+                    <i class="bi bi-circle-fill" style="font-size: 0.4rem; color: #d9532f;"></i> Belum lunas
+                  </span>
+                </td>
+                <td>
+                  <button type="button" class="btn btn-outline-dark btn-sm rounded-pill px-3 py-1 btn-catat-pembayaran" 
+                    data-anggota="Raka Prasetyo" data-idanggota="ANG-0201" data-buku="Bumi Manusia" data-trx="TRX-0992" data-terlambat="2 hari" data-tarif="Rp 1.000" data-total="Rp 2.000"
+                    data-bs-toggle="modal" data-bs-target="#modalCatatPembayaran">
+                    Catat Pembayaran
+                  </button>
+                </td>
+              </tr>
+
+              <!-- Row 4 -->
+              <tr>
+                <td>
+                  <div class="fw-semibold text-dark">Ayu Wulandari</div>
+                  <div class="text-muted small">ANG-0118</div>
+                </td>
+                <td>
+                  <div class="fw-semibold text-dark">Filosofi Teras</div>
+                  <div class="text-muted small">TRX-0978</div>
+                </td>
+                <td>4 hari</td>
+                <td class="fw-bold" style="color: #122421;">Rp 4.000</td>
+                <td>
+                  <span class="badge rounded-pill badge-warning-custom fw-normal d-inline-flex align-items-center gap-1">
+                    <i class="bi bi-circle-fill" style="font-size: 0.4rem; color: #d9532f;"></i> Belum lunas
+                  </span>
+                </td>
+                <td>
+                  <button type="button" class="btn btn-outline-dark btn-sm rounded-pill px-3 py-1 btn-catat-pembayaran" 
+                    data-anggota="Ayu Wulandari" data-idanggota="ANG-0118" data-buku="Filosofi Teras" data-trx="TRX-0978" data-terlambat="4 hari" data-tarif="Rp 1.000" data-total="Rp 4.000"
+                    data-bs-toggle="modal" data-bs-target="#modalCatatPembayaran">
+                    Catat Pembayaran
+                  </button>
+                </td>
+              </tr>
+
+              <!-- Row 5 -->
+              <tr>
+                <td>
+                  <div class="fw-semibold text-dark">Dimas Saputra</div>
+                  <div class="text-muted small">ANG-0246</div>
+                </td>
+                <td>
+                  <div class="fw-semibold text-dark">Laut Bercerita</div>
+                  <div class="text-muted small">TRX-1003</div>
+                </td>
+                <td>1 hari</td>
+                <td class="fw-bold" style="color: #122421;">Rp 1.000</td>
+                <td>
+                  <span class="badge rounded-pill badge-warning-custom fw-normal d-inline-flex align-items-center gap-1">
+                    <i class="bi bi-circle-fill" style="font-size: 0.4rem; color: #d9532f;"></i> Belum lunas
+                  </span>
+                </td>
+                <td>
+                  <button type="button" class="btn btn-outline-dark btn-sm rounded-pill px-3 py-1 btn-catat-pembayaran" 
+                    data-anggota="Dimas Saputra" data-idanggota="ANG-0246" data-buku="Laut Bercerita" data-trx="TRX-1003" data-terlambat="1 hari" data-tarif="Rp 1.000" data-total="Rp 1.000"
+                    data-bs-toggle="modal" data-bs-target="#modalCatatPembayaran">
+                    Catat Pembayaran
+                  </button>
+                </td>
+              </tr>
+
+              <!-- Row 6 -->
+              <tr>
+                <td>
+                  <div class="fw-semibold text-dark">Budi Santoso</div>
+                  <div class="text-muted small">ANG-0054</div>
+                </td>
+                <td>
+                  <div class="fw-semibold text-dark">Atomic Habits</div>
+                  <div class="text-muted small">TRX-0987</div>
+                </td>
+                <td>3 hari</td>
+                <td class="fw-bold" style="color: #122421;">Rp 3.000</td>
+                <td>
+                  <span class="badge rounded-pill badge-warning-custom fw-normal d-inline-flex align-items-center gap-1">
+                    <i class="bi bi-circle-fill" style="font-size: 0.4rem; color: #d9532f;"></i> Belum lunas
+                  </span>
+                </td>
+                <td>
+                  <button type="button" class="btn btn-outline-dark btn-sm rounded-pill px-3 py-1 btn-catat-pembayaran" 
+                    data-anggota="Budi Santoso" data-idanggota="ANG-0054" data-buku="Atomic Habits" data-trx="TRX-0987" data-terlambat="3 hari" data-tarif="Rp 1.000" data-total="Rp 3.000"
+                    data-bs-toggle="modal" data-bs-target="#modalCatatPembayaran">
+                    Catat Pembayaran
+                  </button>
+                </td>
+              </tr>
+
+              <!-- Row 7 -->
+              <tr>
+                <td>
+                  <div class="fw-semibold text-dark">Fajar Ramadhan</div>
+                  <div class="text-muted small">ANG-0173</div>
+                </td>
+                <td>
+                  <div class="fw-semibold text-dark">Pulang</div>
+                  <div class="text-muted small">TRX-0960</div>
+                </td>
+                <td>2 hari</td>
+                <td class="fw-bold" style="color: #122421;">Rp 2.000</td>
+                <td>
+                  <span class="badge rounded-pill badge-available fw-normal d-inline-flex align-items-center gap-1 mb-1">
+                    <i class="bi bi-circle-fill" style="font-size: 0.4rem; color: #487b37;"></i> Lunas
+                  </span>
+                  <div class="text-muted" style="font-size: 0.725rem;">14 Okt 2026</div>
+                </td>
+                <td>
+                  <button type="button" class="btn btn-white bg-white border btn-sm rounded-pill px-3 py-1 d-inline-flex align-items-center gap-1 text-dark" data-bs-toggle="modal" data-bs-target="#modalLihatBukti">
+                    <i class="bi bi-file-earmark-text"></i> Lihat Bukti
+                  </button>
+                </td>
+              </tr>
+
+              <!-- Row 8 -->
+              <tr>
+                <td>
+                  <div class="fw-semibold text-dark">Dewi Lestari</div>
+                  <div class="text-muted small">ANG-0092</div>
+                </td>
+                <td>
+                  <div class="fw-semibold text-dark">Sang Pemimpi</div>
+                  <div class="text-muted small">TRX-0956</div>
+                </td>
+                <td>4 hari</td>
+                <td class="fw-bold" style="color: #122421;">Rp 4.000</td>
+                <td>
+                  <span class="badge rounded-pill badge-available fw-normal d-inline-flex align-items-center gap-1 mb-1">
+                    <i class="bi bi-circle-fill" style="font-size: 0.4rem; color: #487b37;"></i> Lunas
+                  </span>
+                  <div class="text-muted" style="font-size: 0.725rem;">14 Okt 2026</div>
+                </td>
+                <td>
+                  <button type="button" class="btn btn-white bg-white border btn-sm rounded-pill px-3 py-1 d-inline-flex align-items-center gap-1 text-dark" data-bs-toggle="modal" data-bs-target="#modalLihatBukti">
+                    <i class="bi bi-file-earmark-text"></i> Lihat Bukti
+                  </button>
+                </td>
+              </tr>
+
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Pagination -->
+        <div class="d-flex flex-column flex-sm-row justify-content-between align-items-sm-center pt-3 border-top mt-3 gap-2">
+          <span class="text-muted small">Menampilkan 1–8 dari 40 denda</span>
+          
+          <nav aria-label="Page navigation">
+            <ul class="pagination pagination-sm mb-0 justify-content-center">
+              <li class="page-item disabled"><a class="page-link" href="#">Sebelumnya</a></li>
+              <li class="page-item active"><a class="page-link" href="#" style="background-color: var(--nav-bg); border-color: var(--nav-bg);">1</a></li>
+              <li class="page-item"><a class="page-link text-dark" href="#">2</a></li>
+              <li class="page-item"><a class="page-link text-dark" href="#">3</a></li>
+              <li class="page-item disabled"><a class="page-link" href="#">..</a></li>
+              <li class="page-item"><a class="page-link text-dark" href="#">5</a></li>
+              <li class="page-item"><a class="page-link text-dark" href="#">Berikutnya</a></li>
+            </ul>
+          </nav>
+        </div>
+
+      </div>
+
+      <!-- Bottom Notice Info -->
+      <div class="admin-notice-card d-flex align-items-center gap-2 p-3 rounded-3" style="background-color: #f7f5ef; border: 1px solid #e7e2d6; color: #64736f; font-size: 0.85rem;">
+        <i class="bi bi-info-circle fs-6"></i>
+        <span>Denda keterlambatan Rp 1.000 / hari. Pastikan pembayaran diterima sebelum mencatat pelunasan.</span>
+      </div>
+
+    </main>
+
+  </div>
+
+  <!-- Modal: Catat Pembayaran -->
+  <div class="modal fade" id="modalCatatPembayaran" tabindex="-1" aria-labelledby="modalCatatPembayaranLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-md" style="max-width: 500px;">
+      <div class="modal-content border-0 rounded-4 shadow p-3 p-md-4">
+        
+        <!-- Header -->
+        <div class="modal-header border-0 pb-0 pt-1">
+          <div>
+            <h5 class="modal-title fw-bold" id="modalCatatPembayaranLabel" style="color: #122421; font-size: 1.15rem;">Catat Pembayaran</h5>
+            <p class="small text-muted mb-0">Konfirmasi detail pembayaran denda untuk transaksi yang dipilih.</p>
+          </div>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+
+        <!-- Body -->
+        <div class="modal-body py-3">
+          
+          <!-- Summary Box (Grey Box) -->
+          <div class="rounded-3 p-3 mb-3" style="background-color: #f7f6f2; border: 1px solid #edebe4;">
+            <div class="d-flex justify-content-between align-items-center py-1">
+              <span class="text-muted small">Anggota</span>
+              <span id="modalAnggotaNama" class="fw-semibold text-dark small">Aditya Saputra</span>
+            </div>
+            <div class="d-flex justify-content-between align-items-center py-1">
+              <span class="text-muted small">ID Anggota</span>
+              <span id="modalAnggotaId" class="text-dark small">ANG-0142</span>
+            </div>
+            <div class="d-flex justify-content-between align-items-center py-1">
+              <span class="text-muted small">Judul Buku</span>
+              <span id="modalBukuJudul" class="text-dark small">Laskar Pelangi</span>
+            </div>
+            <div class="d-flex justify-content-between align-items-center py-1">
+              <span class="text-muted small">ID Transaksi</span>
+              <span id="modalTrxId" class="text-dark small">TRX-0984</span>
+            </div>
+            <div class="d-flex justify-content-between align-items-center py-1">
+              <span class="text-muted small">Keterlambatan</span>
+              <span id="modalTerlambat" class="text-dark small">3 hari</span>
+            </div>
+            <div class="d-flex justify-content-between align-items-center py-1">
+              <span class="text-muted small">Tarif / Hari</span>
+              <span id="modalTarif" class="text-dark small">Rp 1.000</span>
+            </div>
+            <div class="d-flex justify-content-between align-items-center py-1 border-top mt-1 pt-2">
+              <span class="text-muted small fw-semibold">Total Denda</span>
+              <span id="modalTotalDenda" class="fw-bold" style="color: #d9532f; font-size: 1rem;">Rp 3.000</span>
+            </div>
+          </div>
+
+          <!-- Form Fields -->
+          <form id="formCatatPembayaran">
+            
+            <div class="mb-3">
+              <label for="selectTglBayar" class="form-label small fw-semibold text-dark mb-1">Tanggal Pembayaran</label>
+              <select id="selectTglBayar" class="form-select rounded-3">
+                <option value="15 Oktober 2026">15 Oktober 2026</option>
+                <option value="14 Oktober 2026">14 Oktober 2026</option>
+              </select>
+            </div>
+
+            <div class="mb-3">
+              <label for="selectMetodeBayar" class="form-label small fw-semibold text-dark mb-1">Metode Pembayaran</label>
+              <select id="selectMetodeBayar" class="form-select rounded-3">
+                <option value="Tunai">Tunai</option>
+                <option value="QRIS">QRIS</option>
+                <option value="Transfer Bank">Transfer Bank</option>
+              </select>
+            </div>
+
+            <div class="mb-3">
+              <label for="inputNominalBayar" class="form-label small fw-semibold text-dark mb-1">Nominal Pembayaran</label>
+              <input type="text" class="form-control rounded-3" id="inputNominalBayar" value="Rp 3.000">
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label small fw-semibold text-dark mb-1">Bukti Pembayaran</label>
+              <div class="input-group">
+                <input type="text" class="form-control rounded-start-3 bg-white" placeholder="Pilih file atau ambil foto bukti" readonly style="cursor: pointer;">
+                <span class="input-group-text bg-white rounded-end-3 text-muted">
+                  <i class="bi bi-image"></i>
+                </span>
+              </div>
+            </div>
+
+            <div class="rounded-3 p-3 mb-2" style="background-color: #f7f6f2; border: 1px solid #edebe4;">
+              <div class="fw-semibold mb-1" style="color: #122421; font-size: 0.825rem;">Catatan</div>
+              <div class="small text-muted" style="font-size: 0.775rem;">
+                Pastikan nominal pembayaran sesuai dengan total denda sebelum menyimpan pelunasan.
+              </div>
+            </div>
+
+          </form>
+
+        </div>
+
+        <!-- Footer -->
+        <div class="modal-footer border-0 pt-0">
+          <button type="button" class="btn btn-light rounded-pill px-4" data-bs-dismiss="modal">Batal</button>
+          <button type="button" id="btnSimpanPembayaran" class="btn btn-dark rounded-pill px-4" data-bs-dismiss="modal" style="background-color: var(--nav-bg);">
+            Simpan Pembayaran
+          </button>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Lihat Bukti Pembayaran -->
+  <div class="modal fade" id="modalLihatBukti" tabindex="-1" aria-labelledby="modalLihatBuktiLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-sm" style="max-width: 380px;">
+      <div class="modal-content border-0 rounded-4 shadow p-4 text-center">
+        <div class="modal-body p-0">
+          <div class="delete-icon-circle mx-auto mb-3" style="background-color: #edf6e8; color: #487b37; width: 56px; height: 56px; font-size: 1.5rem; display: flex; align-items: center; justify-content: center; border-radius: 50%;">
+            <i class="bi bi-receipt"></i>
+          </div>
+          <h5 class="modal-title fw-bold mb-2" id="modalLihatBuktiLabel" style="color: #122421;">Bukti Pembayaran</h5>
+          <p class="small text-muted mb-3">
+            Pembayaran lunas sebesar <strong>Rp 2.000</strong> melalui <strong>Tunai</strong> pada <strong>14 Okt 2026</strong>.
+          </p>
+          <button type="button" class="btn btn-dark w-100 rounded-pill py-2" data-bs-dismiss="modal" style="background-color: var(--nav-bg);">
+            Tutup
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- jQuery (Local file in assets/js) -->
+  <script src="../assets/js/jquery.min.js"></script>
+  <!-- Bootstrap 5 JS Bundle (Local) -->
+  <script src="../assets/js/bootstrap.bundle.min.js"></script>
+  <!-- Custom Page JS (Admin Denda) -->
+  <script src="../assets/js/admin-denda.js"></script>
+</body>
+</html>
