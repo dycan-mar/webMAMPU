@@ -18,12 +18,6 @@ $(function () {
     $(this).addClass('active');
   });
 
-  // 3. Smooth scroll tombol "Lihat semua koleksi"
-  $('.link-all').on('click', function (e) {
-    e.preventDefault();
-    $('html, body').animate({ scrollTop: $('#rekomendasi-buku').offset().top - 20 }, 300);
-  });
-
   // 4. Masuk ke halaman detail buku saat kartu diklik
   $('.book-card').on('click', function () {
     const id = $(this).data('id') || 'laskar-pelangi';
