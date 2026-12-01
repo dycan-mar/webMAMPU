@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="id">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -13,6 +14,7 @@
   <!-- Custom CSS -->
   <link rel="stylesheet" href="../assets/css/style.css">
 </head>
+
 <body>
 
   <!-- Top Navbar -->
@@ -34,7 +36,8 @@
 
       <!-- Right User Profile Pill -->
       <div class="dropdown">
-        <div class="d-flex align-items-center gap-2" role="button" data-bs-toggle="dropdown" aria-expanded="false" style="cursor: pointer;">
+        <div class="d-flex align-items-center gap-2" role="button" data-bs-toggle="dropdown" aria-expanded="false"
+          style="cursor: pointer;">
           <div class="user-avatar-pill">
             NP
           </div>
@@ -51,11 +54,17 @@
               <div class="small text-muted">AGT-2024-0186</div>
             </div>
           </li>
-          <li class="d-md-none"><a class="dropdown-item py-2" href="../index.html"><i class="bi bi-house me-2"></i> Beranda</a></li>
-          <li class="d-md-none"><a class="dropdown-item py-2" href="../katalog.html"><i class="bi bi-book me-2"></i> Katalog Buku</a></li>
-          <li class="d-md-none"><a class="dropdown-item py-2" href="index.html"><i class="bi bi-speedometer2 me-2"></i> Dashboard</a></li>
-          <li class="d-md-none"><hr class="dropdown-divider"></li>
-          <li><a class="dropdown-item py-2 text-danger" href="../login.html"><i class="bi bi-box-arrow-left me-2"></i> Keluar</a></li>
+          <li class="d-md-none"><a class="dropdown-item py-2" href="../index.html"><i class="bi bi-house me-2"></i>
+              Beranda</a></li>
+          <li class="d-md-none"><a class="dropdown-item py-2" href="../katalog.html"><i class="bi bi-book me-2"></i>
+              Katalog Buku</a></li>
+          <li class="d-md-none"><a class="dropdown-item py-2" href="index.html"><i class="bi bi-speedometer2 me-2"></i>
+              Dashboard</a></li>
+          <li class="d-md-none">
+            <hr class="dropdown-divider">
+          </li>
+          <li><a class="dropdown-item py-2 text-danger" href="../login.html"><i class="bi bi-box-arrow-left me-2"></i>
+              Keluar</a></li>
         </ul>
       </div>
 
@@ -79,26 +88,32 @@
 
     <!-- Tab Navigation Bar -->
     <div class="d-flex align-items-center gap-4 border-bottom mb-4" style="border-color: #e4dfd5 !important;">
-      <button type="button" id="tabBtnStatus" class="btn btn-link text-decoration-none user-tab-link active d-inline-flex align-items-center gap-2 pb-3 px-0 fw-bold">
+      <button type="button" id="tabBtnStatus"
+        class="btn btn-link text-decoration-none user-tab-link active d-inline-flex align-items-center gap-2 pb-3 px-0 fw-bold">
         Status Peminjaman
-        <span id="badgeCountStatus" class="badge rounded-pill" style="background-color: #002726; color: #ffffff; font-size: 0.75rem;">3</span>
+        <span id="badgeCountStatus" class="badge rounded-pill"
+          style="background-color: #002726; color: #ffffff; font-size: 0.75rem;">3</span>
       </button>
-      <button type="button" id="tabBtnRiwayat" class="btn btn-link text-decoration-none user-tab-link text-muted d-inline-flex align-items-center gap-2 pb-3 px-0 fw-bold">
+      <button type="button" id="tabBtnRiwayat"
+        class="btn btn-link text-decoration-none user-tab-link text-muted d-inline-flex align-items-center gap-2 pb-3 px-0 fw-bold">
         Riwayat Peminjaman
-        <span id="badgeCountRiwayat" class="badge rounded-pill" style="background-color: #e4dfd5; color: #475569; font-size: 0.75rem;">4</span>
+        <span id="badgeCountRiwayat" class="badge rounded-pill"
+          style="background-color: #e4dfd5; color: #475569; font-size: 0.75rem;">4</span>
       </button>
     </div>
 
     <!-- TAB CONTENT 1: Status Peminjaman -->
     <section id="viewStatusPeminjaman">
-      
+
       <!-- Alert Warning Box -->
-      <div class="rounded-3 p-3 p-md-4 mb-4 d-flex align-items-start gap-3" style="background-color: #fcedea; border: 1px solid #f9d8d1;">
+      <div class="rounded-3 p-3 p-md-4 mb-4 d-flex align-items-start gap-3"
+        style="background-color: #fcedea; border: 1px solid #f9d8d1;">
         <div class="mt-1" style="color: #d9532f;">
           <i class="bi bi-exclamation-triangle fs-5"></i>
         </div>
         <div>
-          <div class="fw-bold mb-1" style="color: #122421; font-size: 0.95rem;">Ada 1 buku yang perlu segera dikembalikan.</div>
+          <div class="fw-bold mb-1" style="color: #122421; font-size: 0.95rem;">Ada 1 buku yang perlu segera
+            dikembalikan.</div>
           <div class="text-muted small" style="line-height: 1.5;">
             Bumi Manusia terlambat 3 hari sejak 12 Oktober 2026. Silakan datang ke perpustakaan dan hubungi Pustakawan.
           </div>
@@ -126,12 +141,13 @@
               </tr>
             </thead>
             <tbody>
-              
+
               <!-- Row 1 -->
               <tr>
                 <td>
                   <div class="d-flex align-items-center gap-3">
-                    <img src="../assets/img/book-laskar-pelangi-large.png" alt="Laskar Pelangi" class="rounded shadow-sm" style="width: 38px; height: 52px; object-fit: cover;">
+                    <img src="../assets/img/book-laskar-pelangi-large.png" alt="Laskar Pelangi"
+                      class="rounded shadow-sm" style="width: 38px; height: 52px; object-fit: cover;">
                     <div>
                       <div class="fw-semibold text-dark">Laskar Pelangi</div>
                       <div class="text-muted small">Andrea Hirata</div>
@@ -141,7 +157,8 @@
                 <td>07 Okt 2026</td>
                 <td>21 Okt 2026</td>
                 <td>
-                  <span class="badge rounded-pill fw-normal d-inline-flex align-items-center gap-1" style="background-color: #f1f5f9; color: #475569; padding: 6px 12px;">
+                  <span class="badge rounded-pill fw-normal d-inline-flex align-items-center gap-1"
+                    style="background-color: #f1f5f9; color: #475569; padding: 6px 12px;">
                     <i class="bi bi-clock"></i> Sedang Dipinjam
                   </span>
                 </td>
@@ -151,7 +168,8 @@
               <tr>
                 <td>
                   <div class="d-flex align-items-center gap-3">
-                    <img src="../assets/img/book-laskar-pelangi-large.png" alt="Filosofi Teras" class="rounded shadow-sm" style="width: 38px; height: 52px; object-fit: cover;">
+                    <img src="../assets/img/book-laskar-pelangi-large.png" alt="Filosofi Teras"
+                      class="rounded shadow-sm" style="width: 38px; height: 52px; object-fit: cover;">
                     <div>
                       <div class="fw-semibold text-dark">Filosofi Teras</div>
                       <div class="text-muted small">Henry Manampiring</div>
@@ -161,7 +179,8 @@
                 <td>05 Okt 2026</td>
                 <td>19 Okt 2026</td>
                 <td>
-                  <span class="badge rounded-pill fw-normal d-inline-flex align-items-center gap-1" style="background-color: #f1f5f9; color: #475569; padding: 6px 12px;">
+                  <span class="badge rounded-pill fw-normal d-inline-flex align-items-center gap-1"
+                    style="background-color: #f1f5f9; color: #475569; padding: 6px 12px;">
                     <i class="bi bi-clock"></i> Sedang Dipinjam
                   </span>
                 </td>
@@ -171,7 +190,8 @@
               <tr>
                 <td>
                   <div class="d-flex align-items-center gap-3">
-                    <img src="../assets/img/book-laskar-pelangi-large.png" alt="Bumi Manusia" class="rounded shadow-sm" style="width: 38px; height: 52px; object-fit: cover;">
+                    <img src="../assets/img/book-laskar-pelangi-large.png" alt="Bumi Manusia" class="rounded shadow-sm"
+                      style="width: 38px; height: 52px; object-fit: cover;">
                     <div>
                       <div class="fw-semibold text-dark">Bumi Manusia</div>
                       <div class="text-muted small">Pramoedya Ananta Toer</div>
@@ -182,7 +202,8 @@
                 <td><span class="fw-semibold" style="color: #d9532f;">12 Okt 2026</span></td>
                 <td>
                   <div>
-                    <span class="badge rounded-pill fw-normal d-inline-flex align-items-center gap-1" style="background-color: #fff1ee; color: #d9532f; padding: 6px 12px;">
+                    <span class="badge rounded-pill fw-normal d-inline-flex align-items-center gap-1"
+                      style="background-color: #fff1ee; color: #d9532f; padding: 6px 12px;">
                       <i class="bi bi-exclamation-triangle"></i> Terlambat
                     </span>
                     <div class="small mt-1" style="color: #d9532f; font-size: 0.725rem;">Terlambat 3 hari</div>
@@ -201,7 +222,7 @@
 
     <!-- TAB CONTENT 2: Riwayat Peminjaman (Hidden by default, shown when Tab clicked) -->
     <section id="viewRiwayatPeminjaman" style="display: none;">
-      
+
       <!-- Subhead Info -->
       <div class="d-flex justify-content-between align-items-center mb-3">
         <span class="fw-bold text-dark small">4 buku dikembalikan</span>
@@ -224,12 +245,13 @@
               </tr>
             </thead>
             <tbody>
-              
+
               <!-- Row 1 -->
               <tr>
                 <td>
                   <div class="d-flex align-items-center gap-3">
-                    <img src="../assets/img/book-laskar-pelangi-large.png" alt="Laut Bercerita" class="rounded shadow-sm" style="width: 38px; height: 52px; object-fit: cover;">
+                    <img src="../assets/img/book-laskar-pelangi-large.png" alt="Laut Bercerita"
+                      class="rounded shadow-sm" style="width: 38px; height: 52px; object-fit: cover;">
                     <div>
                       <div class="fw-semibold text-dark">Laut Bercerita</div>
                       <div class="text-muted small">Leila S. Chudori</div>
@@ -240,7 +262,8 @@
                 <td>04 Okt 2026</td>
                 <td>02 Okt 2026</td>
                 <td>
-                  <span class="badge rounded-pill fw-normal d-inline-flex align-items-center gap-1" style="background-color: #eef7e9; color: #487b37; padding: 6px 12px;">
+                  <span class="badge rounded-pill fw-normal d-inline-flex align-items-center gap-1"
+                    style="background-color: #eef7e9; color: #487b37; padding: 6px 12px;">
                     <i class="bi bi-check-circle"></i> Dikembalikan
                   </span>
                 </td>
@@ -250,7 +273,8 @@
               <tr>
                 <td>
                   <div class="d-flex align-items-center gap-3">
-                    <img src="../assets/img/book-laskar-pelangi-large.png" alt="Sapiens" class="rounded shadow-sm" style="width: 38px; height: 52px; object-fit: cover;">
+                    <img src="../assets/img/book-laskar-pelangi-large.png" alt="Sapiens" class="rounded shadow-sm"
+                      style="width: 38px; height: 52px; object-fit: cover;">
                     <div>
                       <div class="fw-semibold text-dark">Sapiens</div>
                       <div class="text-muted small">Yuval Noah Harari</div>
@@ -261,7 +285,8 @@
                 <td>24 Sep 2026</td>
                 <td>22 Sep 2026</td>
                 <td>
-                  <span class="badge rounded-pill fw-normal d-inline-flex align-items-center gap-1" style="background-color: #eef7e9; color: #487b37; padding: 6px 12px;">
+                  <span class="badge rounded-pill fw-normal d-inline-flex align-items-center gap-1"
+                    style="background-color: #eef7e9; color: #487b37; padding: 6px 12px;">
                     <i class="bi bi-check-circle"></i> Dikembalikan
                   </span>
                 </td>
@@ -271,7 +296,8 @@
               <tr>
                 <td>
                   <div class="d-flex align-items-center gap-3">
-                    <img src="../assets/img/book-laskar-pelangi-large.png" alt="Atomic Habits" class="rounded shadow-sm" style="width: 38px; height: 52px; object-fit: cover;">
+                    <img src="../assets/img/book-laskar-pelangi-large.png" alt="Atomic Habits" class="rounded shadow-sm"
+                      style="width: 38px; height: 52px; object-fit: cover;">
                     <div>
                       <div class="fw-semibold text-dark">Atomic Habits</div>
                       <div class="text-muted small">James Clear</div>
@@ -282,7 +308,8 @@
                 <td>05 Sep 2026</td>
                 <td>03 Sep 2026</td>
                 <td>
-                  <span class="badge rounded-pill fw-normal d-inline-flex align-items-center gap-1" style="background-color: #eef7e9; color: #487b37; padding: 6px 12px;">
+                  <span class="badge rounded-pill fw-normal d-inline-flex align-items-center gap-1"
+                    style="background-color: #eef7e9; color: #487b37; padding: 6px 12px;">
                     <i class="bi bi-check-circle"></i> Dikembalikan
                   </span>
                 </td>
@@ -292,7 +319,8 @@
               <tr>
                 <td>
                   <div class="d-flex align-items-center gap-3">
-                    <img src="../assets/img/book-laskar-pelangi-large.png" alt="Pulang" class="rounded shadow-sm" style="width: 38px; height: 52px; object-fit: cover;">
+                    <img src="../assets/img/book-laskar-pelangi-large.png" alt="Pulang" class="rounded shadow-sm"
+                      style="width: 38px; height: 52px; object-fit: cover;">
                     <div>
                       <div class="fw-semibold text-dark">Pulang</div>
                       <div class="text-muted small">Tere Liye</div>
@@ -303,7 +331,8 @@
                 <td>19 Agu 2026</td>
                 <td>18 Agu 2026</td>
                 <td>
-                  <span class="badge rounded-pill fw-normal d-inline-flex align-items-center gap-1" style="background-color: #eef7e9; color: #487b37; padding: 6px 12px;">
+                  <span class="badge rounded-pill fw-normal d-inline-flex align-items-center gap-1"
+                    style="background-color: #eef7e9; color: #487b37; padding: 6px 12px;">
                     <i class="bi bi-check-circle"></i> Dikembalikan
                   </span>
                 </td>
@@ -320,7 +349,7 @@
 
     <!-- TAB CONTENT 3: Empty State (Riwayat Kosong) -->
     <section id="viewRiwayatKosong" style="display: none;">
-      
+
       <div class="d-flex justify-content-between align-items-center mb-3">
         <span class="fw-bold text-dark small">0 buku dikembalikan</span>
         <span class="text-muted small d-inline-flex align-items-center gap-1">
@@ -329,14 +358,17 @@
       </div>
 
       <div class="admin-stat-card p-5 text-center mb-4">
-        <div class="mx-auto rounded-circle d-flex align-items-center justify-content-center mb-3" style="width: 68px; height: 68px; background-color: #f0ede6; color: #697873;">
+        <div class="mx-auto rounded-circle d-flex align-items-center justify-content-center mb-3"
+          style="width: 68px; height: 68px; background-color: #f0ede6; color: #697873;">
           <i class="bi bi-book fs-3"></i>
         </div>
         <h3 class="fw-bold mb-2" style="font-size: 1.25rem; color: #122421;">Anda belum memiliki riwayat peminjaman</h3>
         <p class="text-muted small mx-auto mb-4" style="max-width: 440px; line-height: 1.55;">
           Buku yang sudah Anda kembalikan akan muncul di sini. Sambil menunggu, temukan bacaan berikutnya di katalog.
         </p>
-        <a href="../katalog.html" class="btn btn-dark rounded-3 px-4 py-2 small fw-semibold d-inline-flex align-items-center gap-2" style="background-color: var(--nav-bg);">
+        <a href="../katalog.html"
+          class="btn btn-dark rounded-3 px-4 py-2 small fw-semibold d-inline-flex align-items-center gap-2"
+          style="background-color: var(--nav-bg);">
           Jelajahi Katalog Buku <i class="bi bi-arrow-right"></i>
         </a>
       </div>
@@ -344,7 +376,8 @@
     </section>
 
     <!-- Bottom Notice Info -->
-    <div class="admin-notice-card d-flex align-items-center gap-2 p-3 rounded-3" style="background-color: #f7f5ef; border: 1px solid #e7e2d6; color: #64736f; font-size: 0.85rem;">
+    <div class="admin-notice-card d-flex align-items-center gap-2 p-3 rounded-3"
+      style="background-color: #f7f5ef; border: 1px solid #e7e2d6; color: #64736f; font-size: 0.85rem;">
       <i class="bi bi-info-circle fs-6"></i>
       <span>Peminjaman dan pengembalian buku dilakukan secara langsung melalui Pustakawan di perpustakaan.</span>
     </div>
@@ -357,7 +390,7 @@
 
       <!-- Footer Left Logo & Tagline -->
       <div class="d-flex align-items-center gap-2">
-        <img src="../assets/img/logo.png" alt="LM" class="footer-logo" height="24">
+        <img src="../assets/img/Logo_mampu_2.png" alt="LM" class="footer-logo" height="24">
         <span>Ruang baca, ruang bertumbuh.</span>
       </div>
 
@@ -382,4 +415,5 @@
   <!-- Custom Page JS (User Peminjaman) -->
   <script src="../assets/js/user-peminjaman.js"></script>
 </body>
+
 </html>
